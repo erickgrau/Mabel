@@ -33,6 +33,9 @@
     <true/>
     <key>com.apple.security.network.client</key>
     <true/>
+    <!-- Stiki sign-in receives its callback on 127.0.0.1 only. -->
+    <key>com.apple.security.network.server</key>
+    <true/>
     <key>com.apple.security.automation.apple-events</key>
     <true/>
     <key>com.apple.security.temporary-exception.apple-events</key>
