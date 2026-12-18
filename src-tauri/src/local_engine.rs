@@ -195,6 +195,13 @@ mod tests {
     }
 
     #[test]
+    fn mas_entitlements_allow_stiki_loopback_callback() {
+        let plist = include_str!("../entitlements.mas.plist");
+        assert!(plist.contains("<key>com.apple.security.network.server</key>\n    <true/>"),
+            "Stiki binds a loopback listener before opening the browser; sandbox builds need incoming connections");
+    }
+
+    #[test]
     fn mabel_asr_swift6_fixes_match_cio_report() {
         let swift = include_str!("../../native/MabelASR/Sources/MabelASR/MabelASR.swift");
         assert!(
